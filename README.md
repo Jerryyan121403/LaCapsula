@@ -1,101 +1,123 @@
 # 💗 A Little Surprise For You ♡
 
 <p align="center">
-  A beautiful, interactive surprise website made with love. 🌷
+  <img src="assets/flower-tulips-bouquet.png" alt="Pink Tulip Bouquet" width="220">
+</p>
+
+<h3 align="center">A Little Surprise, Made With Love 🌷</h3>
+
+<p align="center">
+  A beautiful and interactive digital gift website featuring romantic letters, fingerprint-style unlocking, falling snow, memories, music, animations, and a special flower surprise.
 </p>
 
 <p align="center">
-  ✨ HTML • CSS • JavaScript • Animations • Interactive Games ✨
+  ✨ Made with HTML, CSS & JavaScript ✨
 </p>
 
 ---
 
-## 🌸 About The Project
+## 🎀 About The Project
 
-**A Little Surprise For You ♡** is a romantic, Christmas-inspired interactive website designed to create a memorable digital gift for someone special.
+**A Little Surprise For You ♡** is a personal interactive website designed to create a memorable digital gift experience.
 
-It features beautiful animations, a secret passcode screen, a handwritten-style love letter, a photo gallery, a personal video, and a flower puzzle game that unlocks a final surprise.
+The website welcomes visitors with a beautiful flower bouquet, followed by a secret unlocking screen that leads to a collection of heartfelt messages, pictures, videos, and interactive surprises.
 
-Every detail is designed to make the experience feel special, personal, and memorable.
+Every section is designed with soft animations, elegant typography, warm colors, and romantic details to make the experience special.
 
 ## ✨ Features
 
-### 🎁 Welcome Screen
-- Elegant welcome interface.
+### 🌷 Welcome Experience
 - Animated tulip bouquet.
 - Floating flower animation.
 - Glowing effects and sparkling decorations.
+- Beautiful welcome screen.
 - Interactive bouquet button.
 
-### 🔐 Secret Passcode
+### 🔐 Premium Dual Unlock System
+- Animated fingerprint scanner interface.
+- Four-digit passcode authentication.
 - Interactive numeric keypad.
-- Four-digit passcode protection.
-- Animated fingerprint icon.
-- Keyboard passcode support.
-- Button sound effects.
-- Access granted and incorrect code messages.
+- Passcode: `1225`
+- Animated scanning and unlocking effects.
+- Two different unlocking interfaces.
 
-### 💌 Interactive Love Letter
-- Beautiful golden scroll design.
-- Animated letter-unrolling effect.
-- Heart-shaped seal animation.
-- Realistic parchment paper appearance.
-- Irregular torn-paper edges using CSS `clip-path`.
-- Multicolored watercolor stains.
-- Decorative ink flecks.
-- Scroll-triggered text reveal animations.
-- Floating sparkles and magical effects.
+> Note: The fingerprint scanner is a visual animation demonstration, not actual biometric authentication.
+
+### ❄️ Falling Snow Animation
+- Continuous falling snowflakes.
+- Randomized snowflake sizes.
+- Different falling speeds.
+- Works on desktop, tablet, and mobile.
+
+### 💌 Interactive Romantic Letter
+- Animated golden scroll.
+- Unrolling parchment effect.
+- Hand-torn paper edges using CSS clip-path.
+- Beautiful letter typography.
+- Watercolor stains and ink effects.
+- Animated text reveal while scrolling.
+- Floating sparkles and decorative hearts.
 
 ### 📸 Memories Gallery
-- Responsive photo gallery.
+- Six photo gallery sections.
 - Polaroid-inspired photo cards.
 - Hover animations.
-- Interactive image lightbox.
-- Beautiful captions.
+- Interactive photo lightbox.
+- Enlarged photo viewing.
 
-### 🎬 Personal Video Surprise
+### 🎬 Special Video Surprise
 - Custom video player.
-- Responsive video frame.
-- Decorative gradient borders.
-- Automatic puzzle activation when the video finishes.
+- Decorative video frame.
+- Custom video cover.
+- Animated romantic messages.
+- Automatically unlocks the puzzle after the video ends.
 
-### 🧩 Flower Sliding Puzzle
-- Interactive 3×3 sliding puzzle.
+### 🧩 Interactive Flower Puzzle
+- 3 × 3 sliding puzzle.
 - Randomized but solvable puzzle arrangement.
 - Move counter.
-- Shuffle button.
-- Completion detection.
-- Sound effects.
-- Unlockable final surprise.
+- Shuffle functionality.
+- Completion animation.
+- Unlocks the final flower surprise.
 
-### 🌷 Final Flower Surprise
-- Animated tulip bouquet.
+### 💐 Final Flower Surprise
+- Animated flower bouquet.
 - Floating hearts.
-- Glowing flower background.
-- Beautiful closing message.
-- Smooth reveal animation.
+- Glowing background effects.
+- Romantic closing message.
+- Beautiful reveal animation.
 
-### ❄️ Additional Effects
-- Falling snow animation.
-- Custom sound effects using Web Audio API.
-- Smooth scrolling.
-- Responsive desktop and mobile layouts.
-- CSS transitions and keyframe animations.
+### 🔊 Premium Sound Effects
+- Interactive button sounds.
+- Keypad sound effects.
+- Puzzle movement sounds.
+- Shuffle sound effects.
+- Magical unlocking sounds.
+- Successful completion melody.
+- Web Audio API implementation.
+
+### 📱 Responsive Design
+- Desktop support.
+- Tablet support.
+- Mobile support.
+- Responsive photo gallery.
+- Flexible typography.
+- Mobile-friendly interactions.
 
 ---
 
-## 🛠️ Technologies Used
+## 🛠️ Built With
 
 | Technology | Purpose |
 |---|---|
 | HTML5 | Website structure |
-| CSS3 | Styling and visual effects |
+| CSS3 | Styling and animations |
 | JavaScript | Interactive functionality |
 | Google Fonts | Typography |
 | Font Awesome | Icons |
-| Web Audio API | Custom sound effects |
-| Intersection Observer API | Scroll-triggered animations |
-| CSS Clip-path | Irregular parchment edges |
+| Web Audio API | Sound effects |
+| Intersection Observer | Scroll animations |
+| CSS Clip-path | Torn parchment design |
 
 ---
 
@@ -123,6 +145,8 @@ A-Little-Surprise-For-You/
     └── video-cover.png
 ```
 
+*Make sure all your images and video files are placed inside the `assets` folder.*
+
 ---
 
 ## 🚀 How To Run
@@ -135,75 +159,123 @@ git clone https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git
 
 2. Open the project folder.
 
-3. Make sure all images and video files are inside the `assets` folder.
+3. Make sure the `assets` folder contains all required images and videos.
 
 4. Open `index.html` in your browser.
 
-5. Enjoy the surprise! 💗
-
-You can also use the **Live Server** extension in Visual Studio Code for a better development experience.
+5. Click the flower bouquet and explore the surprise!
 
 ---
 
-## 🔑 Passcode
-
-The current four-digit passcode is:
+## 🔑 Secret Passcode
 
 ```text
 1225
 ```
 
-You can customize it inside the JavaScript code by changing:
+The website includes two unlocking interfaces:
 
-```javascript
-const secretCode = "1225";
-```
+- Fingerprint: Animated demonstration.
+- Passcode: Functional four-digit PIN check in JavaScript.
 
-**Note:** This is a front-end passcode, not secure authentication. Anyone who can inspect the source code can discover it.
+**Security Notice:** The passcode is stored in client-side JavaScript. It is intended for a fun personal website, not for protecting confidential information.
 
 ---
 
 ## 🎨 Customization
 
-You can personalize the website by:
+You can personalize the website by changing the following:
 
-- Replacing the flower images.
-- Adding your own memorable pictures.
-- Uploading a personal video.
-- Editing the romantic letter.
-- Changing the passcode.
-- Customizing colors and animations.
-- Adding your own personal messages.
+**1. Change the Passcode**
+
+Find this JavaScript variable:
+
+```javascript
+const secretCode = "1225";
+```
+
+Change `1225` to your preferred four-digit code.
+
+**2. Change the Website Colors**
+
+Find the CSS variables:
+
+```css
+:root {
+    --red: #a72d42;
+    --deep: #701d31;
+    --paper: #fffaf0;
+    --ink: #51232c;
+    --rose: #d77c8d;
+    --gold: #d9b77c;
+}
+```
+
+**3. Change the Gallery Pictures**
+
+Replace the image sources with your own pictures:
+
+```html
+<img src="assets/photo1.jpg" alt="Our first memory">
+```
+
+**4. Change the Video**
+
+Replace:
+
+```html
+<source src="assets/video.mp4" type="video/mp4">
+```
+
+With your own video file.
+
+**5. Customize the Letter**
+
+Edit the paragraphs inside:
+
+```html
+<div class="parchment-inner">
+```
+
+Write your own personal message!
 
 ---
 
-## 📱 Responsive Design
+## 🌐 Deployment
 
-The website is designed to work on:
+You can publish this website for free using **GitHub Pages**.
 
-- Desktop computers 💻
-- Laptops
-- Tablets
-- Mobile phones 📱
+1. Upload your project files to a GitHub repository.
+2. Open your repository settings.
+3. Navigate to **Pages**.
+4. Under Build and deployment, select **Deploy from a branch**.
+5. Select the `main` branch and `/ (root)` folder.
+6. Click **Save**.
 
-Animations and interactive elements are designed to work across different screen sizes.
+Your website will be available through your GitHub Pages URL:
+
+```text
+https://YOUR-USERNAME.github.io/LaCapsula/
+```
 
 ---
 
-## 💗 Credits
+## 💝 Credits
 
-**Created with love by Jerryyan**
+Designed and developed with love.
 
-A little website made to turn simple moments into beautiful memories.
+**Developer:** Jerryyan
+
+**Project:** A Little Surprise For You ♡
+
+**Year:** 2026
+
+---
 
 <p align="center">
-  Made with HTML, CSS & JavaScript ♡
-  <br>
-  🌷 Every flower has a story, and every moment has a memory. 🌷
+  Made with 💗, creativity, and a little extra love.
 </p>
 
----
-
 <p align="center">
-  © 2026 Jerryyan. All Rights Reserved.
+  🌷 Every flower tells a story. Every little moment becomes a memory. 🌷
 </p>
