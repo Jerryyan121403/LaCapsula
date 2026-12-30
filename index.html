@@ -1,10 +1,12 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#701d31">
-    <meta name="description" content="A little Christmas surprise made with love.">
+    <meta name="description" content="A little surprise made with love.">
     <title>A Little Surprise For You ♡</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,13 +17,11 @@
     <link
         rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css"
-        integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg=="
         crossorigin="anonymous"
         referrerpolicy="no-referrer"
     >
     <link rel="shortcut icon" type="image/x-icon" href="#">
     <link rel="stylesheet" href="style.css">
-    
 </head>
 <body>
 
@@ -33,10 +33,12 @@
         <div class="welcome-card">
 
             <div class="welcome-label">
-                ✦ A LITTLE SURPRISE For YOU ✦
+                ✦ A LITTLE SURPRISE FOR YOU ✦
             </div>
 
-            <h1 class="welcome-title">Something for You</h1>
+            <h1 class="welcome-title">
+                Something for You
+            </h1>
 
             <p class="welcome-subtitle">
                 I prepared a little something special.
@@ -46,7 +48,7 @@
             <button
                 class="bouquet-button"
                 id="openBouquet"
-                aria-label="Open Christmas gift"
+                aria-label="Open surprise"
             >
 
                 <span class="bouquet-glow"></span>
@@ -58,7 +60,7 @@
 
                 <img
                     class="bouquet"
-                    src="flower-tulips-bouquet.png"
+                    src="assets/flower-tulips-bouquet.png"
                     alt="Pink tulip bouquet"
                 >
 
@@ -76,8 +78,8 @@
 
     </section>
 
+
     <!-- LOCK SCREEN -->
-    <!-- DUAL UNLOCK SCREEN -->
     <section id="lock" class="screen">
 
         <div class="lock-card premium-lock">
@@ -86,13 +88,15 @@
                 <i class="fa-solid fa-lock"></i>
             </div>
 
-            <h2 class="lock-title">A Little Secret ♡</h2>
+            <h2 class="lock-title">
+                A Little Secret ♡
+            </h2>
 
             <p class="lock-subtitle">
                 Choose how you want to unlock your surprise.
             </p>
 
-            <!-- TWO UNLOCK METHODS -->
+            <!-- UNLOCK METHODS -->
             <div class="unlock-tabs">
 
                 <button class="unlock-tab active" data-method="finger">
@@ -106,6 +110,7 @@
                 </button>
 
             </div>
+
 
             <!-- FINGERPRINT PANEL -->
             <div class="unlock-panel active" id="fingerPanel">
@@ -123,7 +128,9 @@
 
                 </div>
 
-                <h3 class="finger-title">Touch to Unlock</h3>
+                <h3 class="finger-title">
+                    Touch to Unlock
+                </h3>
 
                 <p class="finger-description">
                     Place your finger on the glowing fingerprint.
@@ -144,10 +151,13 @@
 
             </div>
 
-            <!-- PIN PANEL -->
+
+            <!-- PASSCODE PANEL -->
             <div class="unlock-panel" id="pinPanel">
 
-                <h3 class="pin-heading">Enter Your Secret Code</h3>
+                <h3 class="pin-heading">
+                    Enter Your Secret Code
+                </h3>
 
                 <p class="pin-description">
                     Enter your four-digit special password.
@@ -174,9 +184,15 @@
                     <button class="key" data-number="8">8</button>
                     <button class="key" data-number="9">9</button>
 
-                    <button class="key clear" id="clearCode">CLEAR</button>
+                    <button class="key clear" id="clearCode">
+                        CLEAR
+                    </button>
+
                     <button class="key" data-number="0">0</button>
-                    <button class="key clear" id="deleteCode">DELETE</button>
+
+                    <button class="key clear" id="deleteCode">
+                        DELETE
+                    </button>
 
                 </div>
 
@@ -192,7 +208,8 @@
 
     </section>
 
-    <!-- MAIN GIFT -->
+
+    <!-- MAIN GIFT SCREEN -->
     <section id="gift" class="screen">
 
         <header class="gift-heading">
@@ -201,11 +218,14 @@
                 ✦ HAPPY NEW YEAR ✦
             </div>
 
-            <h1>A Letter For You ♡</h1>
+            <h1>
+                A Letter For You ♡
+            </h1>
 
         </header>
 
-        <!-- ROMANTIC LETTER -->
+
+        <!-- NEW ADMIRER-INSPIRED SCROLL LETTER -->
         <section class="scroll-section">
 
             <div class="scroll-heading">
@@ -213,11 +233,11 @@
             </div>
 
             <h2 class="scroll-title">
-                A Letter Just For You ♡
+                To Someone Special ♡
             </h2>
 
             <p class="scroll-hint" id="scrollHint">
-                ✧ A sealed letter, holding words from my heart ✧
+                ✧ A little letter filled with sincere thoughts ✧
                 <br>
                 Tap the golden heart to open it 💌
             </p>
@@ -227,13 +247,15 @@
                 <button
                     class="scroll-trigger"
                     id="scrollTrigger"
-                    aria-label="Unroll romantic letter"
+                    aria-label="Unroll the letter"
                     aria-expanded="false"
                 >
 
                     <div class="scroll-top"></div>
 
-                    <div class="scroll-ribbon">♥</div>
+                    <div class="scroll-ribbon">
+                        ♥
+                    </div>
 
                     <div class="scroll-label">
                         SEALED WITH LOVE ♡
@@ -243,6 +265,8 @@
 
                 </button>
 
+
+                <!-- PARCHMENT LETTER -->
                 <div class="parchment" id="parchment">
 
                     <div class="parchment-inner">
@@ -252,57 +276,112 @@
                         </div>
 
                         <div class="letter-date">
-                            00, 00, 00, ♡
+                            A LITTLE NOTE FOR YOU ♡
                         </div>
-                        
-                        <h1>
-                            My Universe! ♡
-                        </h11>
-                
+
+                        <h2>
+                            To My Special Someone ♡
                         </h2>
-                        
+
                         <p>
-                            Hi, Special Someone! ♡</p>
-                        
-                        <p>
-                            First of all, I hope you're having a beautiful morning.
-                                And before anything else, I want to wish you a Merry Christmas! May this season fill your heart with happiness, peace, warmth, and countless reasons to smile.
+                            Hi, Beautiful! ♡
                         </p>
 
                         <p>
-                        You know, I'm genuinely grateful that our paths crossed. Among the many unexpected things life brings, getting the chance to know you is something I'm truly thankful for. Our little conversations, random moments, and simple exchanges have slowly become some of the things I look forward to.
+                            I don't really know where to begin,
+                            but I just want to take this little
+                            moment to tell you how much I
+                            appreciate having the chance to
+                            know someone like you.
                         </p>
-                        
+
                         <p>
-                        I may not always find the perfect words to express what I feel, but I hope you know how much I appreciate you. There's something about your presence that makes ordinary days feel a little brighter and simple moments a little more meaningful.
+                            There's something genuinely special
+                            about you. Maybe it's the way you
+                            smile, the way you talk, your
+                            personality, or simply the little
+                            things that make you who you are.
+                            Whatever it is, I find myself
+                            appreciating those things more
+                            than you probably realize.
                         </p>
-                        
+
                         <p>
-                        I don't know what the future holds, and I don't want to rush anything. I just hope we get to know each other more, share more genuine conversations, laugh over silly things, and create beautiful memories along the way. Let's take things one step at a time and enjoy whatever moments come our way.
+                            Honestly, I never expected that
+                            someone could catch my attention
+                            in such a simple yet meaningful way.
+                            But here I am, wanting to know
+                            more about you, listen to your
+                            stories, learn about your interests,
+                            and discover the little things
+                            that make you happy.
                         </p>
-                        
+
                         <p>
-                        As this Christmas season reminds us of the beauty of giving, kindness, and gratitude, I also want to remind you to take good care of yourself. Never forget that you deserve happiness, peace, and all the beautiful things life has to offer. I hope you always find reasons to smile, even on your simplest days.
+                            I know that getting to know someone
+                            takes time. That's why I don't want
+                            to rush anything. I'd rather take
+                            things slowly, enjoy our conversations,
+                            share random laughs, and appreciate
+                            every little opportunity to spend
+                            time getting to know you.
                         </p>
-                        
+
                         <p>
-                        Thank you for being someone worth knowing, someone whose presence I genuinely appreciate, and someone who has unknowingly made my days a little more special.
+                            I may not be the perfect person,
+                            and I might not always know the
+                            right words to say, but one thing
+                            I can promise is that my intentions
+                            are genuine. I want to show my
+                            appreciation not only through words
+                            but also through consistency,
+                            kindness, and respect.
                         </p>
-                        
+
                         <p>
-                        If life gives us the chance, I hope we get to share more stories, discover more about each other, and turn these little moments into memories worth looking back on someday.
+                            I don't expect you to feel the same
+                            way immediately, nor do I want you
+                            to feel pressured by this letter.
+                            I simply want you to know that
+                            someone out here genuinely admires
+                            you and is happy to have the chance
+                            to know you.
                         </p>
-                        
+
                         <p>
-                        Until then, I'll simply be grateful for the opportunity to know you and admire the wonderful person you are. No expectations, no pressure—just a sincere appreciation for you.
+                            If given the opportunity, I'd love
+                            to create more beautiful memories
+                            with you. More conversations,
+                            more laughter, more little moments,
+                            and hopefully more reasons for
+                            both of us to smile.
                         </p>
-                        
+
+                        <p>
+                            So, for now, I'll just keep
+                            appreciating you and enjoying
+                            this little journey of getting
+                            to know each other. No rushing,
+                            no forcing, just genuine intentions
+                            and a sincere heart.
+                        </p>
+
+                        <p>
+                            And if there's one thing I hope
+                            you remember after reading this,
+                            it's that you are someone worth
+                            appreciating, someone worth knowing,
+                            and someone whose presence can
+                            make an ordinary day feel a little
+                            more beautiful.
+                        </p>
+
                         <div class="scroll-signature">
-                        With warm thoughts and sincere admiration ♡
+                            Sincerely, the person who admires you ♡
                         </div>
-                        
+
                         <div class="parchment-decoration">
-                        ✧ ───── ♡ ───── ✧
+                            ✧ ───── ♡ ───── ✧
                         </div>
 
                     </div>
@@ -317,10 +396,13 @@
 
         </section>
 
+
         <!-- PHOTO GALLERY -->
         <section class="gallery-section">
 
-            <h2 class="gallery-heading">Our Little Memories ♡</h2>
+            <h2 class="gallery-heading">
+                Our Little Memories ♡
+            </h2>
 
             <p class="gallery-subtitle">
                 EVERY PICTURE HOLDS A LITTLE STORY
@@ -329,17 +411,17 @@
             <div class="gallery">
 
                 <div class="photo-card" data-caption="Our First Memory ♡">
-                    <img src="photo1.jpg" alt="Our first memory">
+                    <img src="#" alt="Our first memory">
                     <p>Our First Memory ♡</p>
                 </div>
 
                 <div class="photo-card" data-caption="My Favorite Person 💗">
-                    <img src="photo2.jpg" alt="My favorite person">
+                    <img src="#" alt="My favorite person">
                     <p>My Favorite Person 💗</p>
                 </div>
 
                 <div class="photo-card" data-caption="Beautiful Moments ✨">
-                    <img src="photo3.jpg" alt="Beautiful moments">
+                    <img src="#" alt="Beautiful moments">
                     <p>Beautiful Moments ✨</p>
                 </div>
 
@@ -362,7 +444,8 @@
 
         </section>
 
-        <!-- VIDEO -->
+
+        <!-- VIDEO SECTION -->
         <section class="video-section">
 
             <div class="video-label">
@@ -388,7 +471,7 @@
                     poster="video-cover.png"
                 >
 
-                    <source src="video.mp4" type="video/mp4">
+                    <source src="assets/video.mp4" type="video/mp4">
 
                     Your browser does not support HTML5 video.
 
@@ -410,6 +493,7 @@
             </p>
 
         </section>
+
 
         <!-- PUZZLE GAME -->
         <section class="puzzle-section" id="puzzleSection">
@@ -464,6 +548,7 @@
 
         </section>
 
+
         <!-- FINAL FLOWER SURPRISE -->
         <section class="flower-surprise" id="flowerSurprise">
 
@@ -480,7 +565,10 @@
 
                 <div class="flower-glow"></div>
 
-                <span class="floating-heart" style="top: 15%; left: 12%">
+                <span
+                    class="floating-heart"
+                    style="top: 15%; left: 12%"
+                >
                     ♡
                 </span>
 
@@ -506,7 +594,7 @@
                 </span>
 
                 <img
-                    src="flower-tulips2-bouquet.png"
+                    src="assets/flower-tulips2-bouquet.png"
                     alt="A special flower bouquet"
                     class="surprise-bouquet"
                 >
@@ -528,19 +616,42 @@
                 this world has to offer. 🌷
             </p>
 
+            <div class="final-countdown">
+
+                <p>
+                    Enjoy this little surprise ♡
+                </p>
+
+                <div class="countdown-circle">
+                    <span id="countdownTimer">5</span>
+                </div>
+
+                <p class="countdown-message" id="countdownMessage">
+                    This little moment is just for you...
+                </p>
+
+            </div>
+
         </section>
 
+
+        <!-- ENDING -->
         <div class="ending-note">
             Here's to more beautiful memories together. ♡
         </div>
 
         <footer class="gift-footer">
+
             MADE WITH LOVE · BABUUUU ♡
+
             <br><br>
+
             © Jerryyan2026
+
         </footer>
 
     </section>
+
 
     <!-- PHOTO LIGHTBOX -->
     <div
@@ -573,6 +684,8 @@
 
     </div>
 
-    <script src="script.js"></script>
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js" defer></script>
 </body>
 </html>
