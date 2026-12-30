@@ -1,11 +1,28 @@
+
 /* ==========================================
-   PREMIUM SOUND ENGINE
+   PREMIUM CHRISTMAS GIFT WEBSITE
+   COMPLETE JAVASCRIPT
+========================================== */
+
+
+/* ==========================================
+   01. REDUCED MOTION
+========================================== */
+
+const reduceMotion =
+    window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+
+/* ==========================================
+   02. PREMIUM SOUND ENGINE
 ========================================== */
 
 let soundContext = null;
 let soundEnabled = true;
 
 function getSoundContext() {
+
     if (!soundEnabled) return null;
 
     const AudioContextClass =
@@ -24,6 +41,7 @@ function getSoundContext() {
     return soundContext;
 }
 
+
 /* PLAY ONE SOUND */
 
 function playTone(
@@ -33,6 +51,7 @@ function playTone(
     type = "sine",
     delay = 0
 ) {
+
     const ctx = getSoundContext();
 
     if (!ctx) return;
@@ -68,9 +87,11 @@ function playTone(
     oscillator.stop(start + duration + 0.02);
 }
 
+
 /* SOUND PRESETS */
 
 function playButtonSound(type = "click") {
+
     const sounds = {
 
         click: () => {
@@ -120,13 +141,19 @@ function playButtonSound(type = "click") {
     }
 }
 
+
 /* GLOBAL BUTTON SOUND DETECTION */
 
-document.addEventListener("click", function (event) {
+document.addEventListener("click", function(event) {
+
     const button = event.target.closest("button");
 
     if (button) {
+
         if (button.disabled) return;
+
+        // These buttons have their own sound handlers.
+        if (button.id === "fingerButton") return;
 
         if (button.id === "openBouquet") {
             playButtonSound("magic");
@@ -178,39 +205,47 @@ document.addEventListener("click", function (event) {
 
 
 /* ==========================================
-   SCREEN NAVIGATION
+   03. SCREEN NAVIGATION
 ========================================== */
 
 const screens = document.querySelectorAll(".screen");
 
 function showScreen(screenId) {
+
     screens.forEach(screen => {
         screen.classList.remove("active");
     });
-    
-    const targetScreen = document.getElementById(screenId);
-    
+
+    const targetScreen =
+        document.getElementById(screenId);
+
     if (!targetScreen) return;
-    
+
     targetScreen.classList.add("active");
-    
+
     window.scrollTo({
         top: 0,
         behavior: reduceMotion ? "auto" : "smooth"
     });
 }
 
+
 /* OPEN BOUQUET */
 
-const openBouquet = document.getElementById("openBouquet");
+const openBouquet =
+    document.getElementById("openBouquet");
 
 openBouquet.addEventListener("click", () => {
+
     showScreen("lock");
+
     resetUnlockScreen();
+
 });
 
+
 /* ==========================================
-   DUAL UNLOCK SYSTEM
+   04. DUAL UNLOCK SYSTEM
 ========================================== */
 
 const secretCode = "1225";
@@ -219,25 +254,38 @@ let enteredCode = "";
 let checkingCode = false;
 let fingerprintScanning = false;
 
-const codeDots = document.querySelectorAll(".code-dot");
+const codeDots =
+    document.querySelectorAll(".code-dot");
 
-const lockMessage = document.getElementById("lockMessage");
+const lockMessage =
+    document.getElementById("lockMessage");
 
-const fingerButton = document.getElementById("fingerButton");
-const fingerScanner = document.getElementById("fingerScanner");
-const fingerMessage = document.getElementById("fingerMessage");
+const fingerButton =
+    document.getElementById("fingerButton");
 
-const fingerPanel = document.getElementById("fingerPanel");
-const pinPanel = document.getElementById("pinPanel");
+const fingerScanner =
+    document.getElementById("fingerScanner");
 
-const unlockTabs = document.querySelectorAll(".unlock-tab");
+const fingerMessage =
+    document.getElementById("fingerMessage");
 
-const backWelcome = document.getElementById("backWelcome");
+const fingerPanel =
+    document.getElementById("fingerPanel");
+
+const pinPanel =
+    document.getElementById("pinPanel");
+
+const unlockTabs =
+    document.querySelectorAll(".unlock-tab");
+
+const backWelcome =
+    document.getElementById("backWelcome");
 
 
 /* SWITCH UNLOCK METHODS */
 
 unlockTabs.forEach(tab => {
+
     tab.addEventListener("click", () => {
 
         if (fingerprintScanning || checkingCode) return;
@@ -263,24 +311,30 @@ unlockTabs.forEach(tab => {
         playButtonSound("click");
 
     });
+
 });
 
 
 /* UPDATE PIN DOTS */
 
 function updateCodeDisplay() {
+
     codeDots.forEach((dot, index) => {
+
         dot.classList.toggle(
             "filled",
             index < enteredCode.length
         );
+
     });
+
 }
 
 
 /* RESET UNLOCK SCREEN */
 
 function resetUnlockScreen() {
+
     enteredCode = "";
 
     checkingCode = false;
@@ -305,20 +359,24 @@ function resetUnlockScreen() {
         '<i class="fa-solid fa-fingerprint"></i> SCAN FINGERPRINT';
 
     unlockTabs.forEach(tab => {
+
         tab.classList.toggle(
             "active",
             tab.dataset.method === "finger"
         );
+
     });
 
     fingerPanel.classList.add("active");
     pinPanel.classList.remove("active");
+
 }
 
 
 /* SUCCESSFUL UNLOCK */
 
 function unlockGift() {
+
     checkingCode = true;
     fingerprintScanning = false;
 
@@ -353,12 +411,14 @@ function unlockGift() {
         checkingCode = false;
 
     }, 900);
+
 }
 
 
 /* PIN AUTHENTICATION */
 
 function checkCode() {
+
     if (
         enteredCode.length !== 4 ||
         checkingCode
@@ -395,6 +455,7 @@ function checkCode() {
         }, 900);
 
     }
+
 }
 
 
@@ -513,8 +574,8 @@ document.addEventListener("keydown", event => {
 });
 
 
-/* FINGERPRINT ANIMATION DEMO
-   This is a visual simulation, not biometric verification.
+/* FINGERPRINT ANIMATION
+   VISUAL SIMULATION ONLY
 */
 
 fingerButton.addEventListener("click", () => {
@@ -583,26 +644,23 @@ backWelcome.addEventListener("click", () => {
 
 
 /* ==========================================
-   REDUCED MOTION
+   05. PREMIUM UNROLLING LETTER
 ========================================== */
 
-const reduceMotion =
-    window.matchMedia &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const scrollContainer =
+    document.getElementById("scrollContainer");
 
+const scrollTrigger =
+    document.getElementById("scrollTrigger");
 
-/* ==========================================
-   PREMIUM UNROLLING LETTER
-========================================== */
-
-const scrollContainer = document.getElementById("scrollContainer");
-const scrollTrigger = document.getElementById("scrollTrigger");
-const parchment = document.getElementById("parchment");
+const parchment =
+    document.getElementById("parchment");
 
 const parchmentInner =
     parchment.querySelector(".parchment-inner");
 
-const scrollHint = document.getElementById("scrollHint");
+const scrollHint =
+    document.getElementById("scrollHint");
 
 let scrollOpened = false;
 
@@ -615,7 +673,8 @@ scrollTrigger.addEventListener("click", () => {
 
     requestAnimationFrame(() => {
 
-        const paperHeight = parchmentInner.scrollHeight;
+        const paperHeight =
+            parchmentInner.scrollHeight;
 
         parchment.style.setProperty(
             "--paper-height",
@@ -625,44 +684,62 @@ scrollTrigger.addEventListener("click", () => {
 
         /* WATERCOLOUR STAINS */
 
-        const stainLayer = document.createElement("div");
+        const stainLayer =
+            document.createElement("div");
 
-        stainLayer.className = "paper-stain-layer";
+        stainLayer.className =
+            "paper-stain-layer";
 
-        stainLayer.setAttribute("aria-hidden", "true");
+        stainLayer.setAttribute(
+            "aria-hidden",
+            "true"
+        );
 
         const watercolorPalette = [
+
             ["#d77c8d", "#f2b7b8"],
             ["#b89acb", "#e3c8df"],
             ["#e6ad75", "#f4d5a3"],
             ["#9eb9a0", "#d4dfc4"],
             ["#8fb8c8", "#c7e0e5"],
             ["#d7bd75", "#f0dfaa"]
+
         ];
 
         const shapes = [
+
             "58% 42% 63% 37% / 43% 58% 42% 57%",
             "42% 58% 35% 65% / 55% 38% 62% 45%",
             "65% 35% 52% 48% / 38% 62% 39% 61%",
             "48% 52% 68% 32% / 62% 42% 58% 38%"
+
         ];
 
 
+        /* CREATE WATERCOLOR MARKS */
+
         for (let i = 0; i < 24; i++) {
 
-            const stain = document.createElement("span");
+            const stain =
+                document.createElement("span");
 
             const colors =
-                watercolorPalette[i % watercolorPalette.length];
+                watercolorPalette[
+                    i % watercolorPalette.length
+                ];
 
-            const width = 85 + Math.random() * 125;
+            const width =
+                85 + Math.random() * 125;
 
-            const height = 55 + Math.random() * 100;
+            const height =
+                55 + Math.random() * 100;
 
-            const left = Math.random() * 88;
+            const left =
+                Math.random() * 88;
 
             const top =
-                25 + Math.random() * Math.max(0, paperHeight - 100);
+                25 + Math.random() *
+                Math.max(0, paperHeight - 100);
 
             stain.className = "paper-stain";
 
@@ -713,10 +790,13 @@ scrollTrigger.addEventListener("click", () => {
 
         for (let i = 0; i < 42; i++) {
 
-            const fleck = document.createElement("span");
+            const fleck =
+                document.createElement("span");
 
             const colors =
-                watercolorPalette[i % watercolorPalette.length];
+                watercolorPalette[
+                    i % watercolorPalette.length
+                ];
 
             fleck.className = "paper-ink-fleck";
 
@@ -724,7 +804,8 @@ scrollTrigger.addEventListener("click", () => {
                 (Math.random() * 96 + 2) + "%";
 
             fleck.style.top =
-                (Math.random() * Math.max(1, paperHeight - 12)) + "px";
+                (Math.random() *
+                    Math.max(1, paperHeight - 12)) + "px";
 
             fleck.style.setProperty(
                 "--fleck-size",
@@ -748,7 +829,10 @@ scrollTrigger.addEventListener("click", () => {
     });
 
 
-    scrollTrigger.setAttribute("aria-expanded", "true");
+    scrollTrigger.setAttribute(
+        "aria-expanded",
+        "true"
+    );
 
     scrollHint.textContent =
         "A little message, written from my heart ♡";
@@ -756,9 +840,10 @@ scrollTrigger.addEventListener("click", () => {
 
     /* REVEAL LETTER ELEMENTS */
 
-    const revealItems = parchmentInner.querySelectorAll(
-        ".parchment-decoration, .letter-date, h2, p, .scroll-signature"
-    );
+    const revealItems =
+        parchmentInner.querySelectorAll(
+            ".parchment-decoration, .letter-date, h2, p, .scroll-signature"
+        );
 
     revealItems.forEach(item => {
         item.classList.add("scroll-reveal");
@@ -767,33 +852,35 @@ scrollTrigger.addEventListener("click", () => {
 
     /* REVEAL WATERCOLOUR MARKS */
 
-    const paperMarks = parchment.querySelectorAll(
-        ".paper-stain, .paper-ink-fleck"
-    );
+    const paperMarks =
+        parchment.querySelectorAll(
+            ".paper-stain, .paper-ink-fleck"
+        );
 
     if ("IntersectionObserver" in window) {
 
-        const colorObserver = new IntersectionObserver(
-            (entries, observer) => {
+        const colorObserver =
+            new IntersectionObserver(
+                (entries, observer) => {
 
-                entries.forEach(entry => {
+                    entries.forEach(entry => {
 
-                    if (entry.isIntersecting) {
+                        if (entry.isIntersecting) {
 
-                        entry.target.classList.add("is-visible");
+                            entry.target.classList.add("is-visible");
 
-                        observer.unobserve(entry.target);
+                            observer.unobserve(entry.target);
 
-                    }
+                        }
 
-                });
+                    });
 
-            },
-            {
-                threshold: 0.08,
-                rootMargin: "0px 0px -25px 0px"
-            }
-        );
+                },
+                {
+                    threshold: 0.08,
+                    rootMargin: "0px 0px -25px 0px"
+                }
+            );
 
         paperMarks.forEach(mark => {
             colorObserver.observe(mark);
@@ -812,27 +899,28 @@ scrollTrigger.addEventListener("click", () => {
 
     if ("IntersectionObserver" in window) {
 
-        const revealObserver = new IntersectionObserver(
-            (entries, observer) => {
+        const revealObserver =
+            new IntersectionObserver(
+                (entries, observer) => {
 
-                entries.forEach(entry => {
+                    entries.forEach(entry => {
 
-                    if (entry.isIntersecting) {
+                        if (entry.isIntersecting) {
 
-                        entry.target.classList.add("is-visible");
+                            entry.target.classList.add("is-visible");
 
-                        observer.unobserve(entry.target);
+                            observer.unobserve(entry.target);
 
-                    }
+                        }
 
-                });
+                    });
 
-            },
-            {
-                threshold: 0.12,
-                rootMargin: "0px 0px -35px 0px"
-            }
-        );
+                },
+                {
+                    threshold: 0.12,
+                    rootMargin: "0px 0px -35px 0px"
+                }
+            );
 
         revealItems.forEach(item => {
             revealObserver.observe(item);
@@ -849,16 +937,21 @@ scrollTrigger.addEventListener("click", () => {
 
     /* GOLDEN AND ROSE SPARKLES */
 
-    const symbols = ["♡", "✦", "✧", "♥", "✨", "❀"];
+    const symbols = [
+        "♡", "✦", "✧", "♥", "✨", "❀"
+    ];
 
     for (let i = 0; i < 42; i++) {
 
-        const sparkle = document.createElement("span");
+        const sparkle =
+            document.createElement("span");
 
         sparkle.className = "scroll-sparkle";
 
         sparkle.textContent =
-            symbols[Math.floor(Math.random() * symbols.length)];
+            symbols[
+                Math.floor(Math.random() * symbols.length)
+            ];
 
         sparkle.style.left =
             (Math.random() * 90 + 5) + "%";
@@ -901,41 +994,50 @@ scrollTrigger.addEventListener("click", () => {
 
 
 /* ==========================================
-   SPARKLE ANIMATION STYLE
+   06. SPARKLE ANIMATION STYLE
 ========================================== */
 
-const sparkleStyle = document.createElement("style");
+const sparkleStyle =
+    document.createElement("style");
 
 sparkleStyle.textContent = `
-    @keyframes letterSparkle {
-        0% {
-            opacity: 0;
-            transform: translateY(0) scale(.3) rotate(0);
-        }
 
-        30% {
-            opacity: 1;
-        }
+@keyframes letterSparkle {
 
-        100% {
-            opacity: 0;
-            transform: translateY(-130px) scale(1.5) rotate(180deg);
-        }
+    0% {
+        opacity: 0;
+        transform: translateY(0) scale(.3) rotate(0);
     }
+
+    30% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-130px) scale(1.5) rotate(180deg);
+    }
+
+}
+
 `;
 
 document.head.appendChild(sparkleStyle);
 
 
 /* ==========================================
-   FALLING SNOW
+   07. FALLING SNOW
 ========================================== */
 
-const snowContainer = document.getElementById("snow");
+const snowContainer =
+    document.getElementById("snow");
 
 function createSnow() {
 
-    const snowflake = document.createElement("span");
+    if (!snowContainer) return;
+
+    const snowflake =
+        document.createElement("span");
 
     snowflake.className = "snowflake";
 
@@ -964,14 +1066,16 @@ function createSnow() {
 
 /* SAME EFFECT ON DESKTOP AND MOBILE */
 
-const snowInterval = setInterval(createSnow, 250);
+const snowInterval =
+    setInterval(createSnow, 250);
 
 
 /* ==========================================
-   PHOTO LIGHTBOX
+   08. PHOTO LIGHTBOX
 ========================================== */
 
-const lightbox = document.getElementById("lightbox");
+const lightbox =
+    document.getElementById("lightbox");
 
 const lightboxImage =
     document.getElementById("lightboxImage");
@@ -979,7 +1083,8 @@ const lightboxImage =
 const lightboxCaption =
     document.getElementById("lightboxCaption");
 
-const photoCards = document.querySelectorAll(".photo-card");
+const photoCards =
+    document.querySelectorAll(".photo-card");
 
 
 /* OPEN PHOTO */
@@ -988,13 +1093,21 @@ photoCards.forEach(card => {
 
     card.addEventListener("click", () => {
 
-        const image = card.querySelector("img");
+        const image =
+            card.querySelector("img");
 
-        if (!image || !image.getAttribute("src") || image.getAttribute("src") === "#") {
+        if (
+            !image ||
+            !image.getAttribute("src") ||
+            image.getAttribute("src") === "#"
+        ) {
             return;
         }
 
-        if (!image.complete || image.naturalWidth === 0) {
+        if (
+            !image.complete ||
+            image.naturalWidth === 0
+        ) {
             return;
         }
 
@@ -1059,10 +1172,11 @@ document.addEventListener("keydown", event => {
 
 
 /* ==========================================
-   SWEET PICTURE PUZZLE GAME
+   09. SWEET PICTURE PUZZLE GAME
 ========================================== */
 
-const sweetVideo = document.getElementById("sweetVideo");
+const sweetVideo =
+    document.getElementById("sweetVideo");
 
 const puzzleSection =
     document.getElementById("puzzleSection");
@@ -1097,7 +1211,8 @@ function renderPuzzle() {
 
     puzzle.forEach((tile, index) => {
 
-        const button = document.createElement("button");
+        const button =
+            document.createElement("button");
 
         button.className = "puzzle-tile";
 
@@ -1146,11 +1261,9 @@ function renderPuzzle() {
 function areNeighbors(index1, index2) {
 
     const row1 = Math.floor(index1 / 3);
-
     const col1 = index1 % 3;
 
     const row2 = Math.floor(index2 / 3);
-
     const col2 = index2 % 3;
 
     return (
@@ -1171,8 +1284,13 @@ function moveTile(index) {
 
     if (!areNeighbors(index, emptyIndex)) return;
 
-    [puzzle[index], puzzle[emptyIndex]] =
-        [puzzle[emptyIndex], puzzle[index]];
+    [
+        puzzle[index],
+        puzzle[emptyIndex]
+    ] = [
+        puzzle[emptyIndex],
+        puzzle[index]
+    ];
 
     moves++;
 
@@ -1189,7 +1307,11 @@ function moveTile(index) {
 
 function shufflePuzzle() {
 
-    puzzle = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+    puzzle = [
+        0, 1, 2,
+        3, 4, 5,
+        6, 7, 8
+    ];
 
     let previousEmpty = -1;
 
@@ -1197,7 +1319,8 @@ function shufflePuzzle() {
 
     for (let i = 0; i < 120; i++) {
 
-        const emptyIndex = puzzle.indexOf(8);
+        const emptyIndex =
+            puzzle.indexOf(8);
 
         const possibleMoves = [];
 
@@ -1214,11 +1337,18 @@ function shufflePuzzle() {
 
         const randomIndex =
             possibleMoves[
-                Math.floor(Math.random() * possibleMoves.length)
+                Math.floor(
+                    Math.random() * possibleMoves.length
+                )
             ];
 
-        [puzzle[emptyIndex], puzzle[randomIndex]] =
-            [puzzle[randomIndex], puzzle[emptyIndex]];
+        [
+            puzzle[emptyIndex],
+            puzzle[randomIndex]
+        ] = [
+            puzzle[randomIndex],
+            puzzle[emptyIndex]
+        ];
 
         previousEmpty = emptyIndex;
 
@@ -1227,12 +1357,11 @@ function shufflePuzzle() {
 
     /* AVOID ALREADY SOLVED PUZZLE */
 
-    if (puzzle.every((tile, index) => tile === index)) {
-
+    if (
+        puzzle.every((tile, index) => tile === index)
+    ) {
         shufflePuzzle();
-
         return;
-
     }
 
 
@@ -1242,9 +1371,12 @@ function shufflePuzzle() {
 
     moveCount.textContent = "0";
 
-    puzzleMessage.textContent = "You can do it! ♡";
+    puzzleMessage.textContent =
+        "You can do it! ♡";
 
-    puzzleMessage.classList.remove("puzzle-complete");
+    puzzleMessage.classList.remove(
+        "puzzle-complete"
+    );
 
     renderPuzzle();
 
@@ -1266,7 +1398,9 @@ function checkPuzzle() {
     puzzleMessage.textContent =
         "You did it! You completed the puzzle! ♡";
 
-    puzzleMessage.classList.add("puzzle-complete");
+    puzzleMessage.classList.add(
+        "puzzle-complete"
+    );
 
     playButtonSound("success");
 
@@ -1285,6 +1419,9 @@ function checkPuzzle() {
                 behavior: reduceMotion ? "auto" : "smooth",
                 block: "center"
             });
+
+            // START COUNTDOWN AFTER FLOWER REVEAL
+            startFinalCountdown();
 
         }, 1500);
 
@@ -1308,7 +1445,7 @@ document.getElementById("shufflePuzzle").addEventListener(
 
 
 /* ==========================================
-   VIDEO FINISHED
+   10. VIDEO FINISHED
 ========================================== */
 
 sweetVideo.addEventListener("ended", () => {
@@ -1337,7 +1474,7 @@ sweetVideo.addEventListener("ended", () => {
 
 
 /* ==========================================
-   PAUSE VIDEO WHEN PAGE IS HIDDEN
+   11. PAUSE VIDEO WHEN PAGE IS HIDDEN
 ========================================== */
 
 document.addEventListener("visibilitychange", () => {
@@ -1353,10 +1490,102 @@ document.addEventListener("visibilitychange", () => {
 
 
 /* ==========================================
-   INITIALIZE PUZZLE
+   12. INITIALIZE PUZZLE
 ========================================== */
 
 shufflePuzzle();
+
+
+/* ==========================================
+   13. FINAL FLOWER 10-SECOND COUNTDOWN
+========================================== */
+
+let finalCountdownStarted = false;
+
+let finalCountdownInterval = null;
+
+let finalRedirectTimeout = null;
+
+
+function startFinalCountdown() {
+
+    // PREVENT DUPLICATE COUNTDOWNS
+
+    if (finalCountdownStarted) return;
+
+
+    const timerDisplay =
+        document.getElementById("countdownTimer");
+
+    const messageDisplay =
+        document.getElementById("countdownMessage");
+
+
+    // CHECK REQUIRED ELEMENTS
+
+    if (!timerDisplay || !messageDisplay) {
+
+        console.error(
+            "Countdown elements are missing from the HTML."
+        );
+
+        return;
+
+    }
+
+
+    finalCountdownStarted = true;
+
+    let remainingTime = 5;
+
+
+    timerDisplay.textContent = remainingTime;
+
+    messageDisplay.textContent =
+        "Enjoy this little surprise ♡";
+
+
+    finalCountdownInterval = setInterval(() => {
+
+        remainingTime--;
+
+        timerDisplay.textContent = remainingTime;
+
+
+        if (
+            remainingTime <= 5 &&
+            remainingTime > 0
+        ) {
+
+            messageDisplay.textContent =
+                "A few more seconds of this little surprise ♡";
+
+        }
+
+
+        if (remainingTime <= 0) {
+
+            clearInterval(finalCountdownInterval);
+
+            finalCountdownInterval = null;
+
+            timerDisplay.textContent = "0";
+
+            messageDisplay.textContent =
+                "Thank you for visiting. Goodbye! ♡";
+
+
+            finalRedirectTimeout = setTimeout(() => {
+
+                window.location.replace("Flower.html");
+
+            }, 300);
+
+        }
+
+    }, 1000);
+
+}
 
 
 /* ==========================================
