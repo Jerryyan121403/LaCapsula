@@ -1159,7 +1159,7 @@ button {
 .puzzle-tile {
     border: 2px solid rgba(255, 255, 255, 0.65);
     border-radius: 7px;
-    background-image: url("assets/flower-rose-bouquet.png");
+    background-image: url("flower-rose-bouquet.png");
     background-size: 300% 300%;
     background-repeat: no-repeat;
     cursor: pointer;
